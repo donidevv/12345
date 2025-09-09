@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Eren vs Titans Clicker</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: url("https://i.imgur.com/vC6bR3J.jpeg") no-repeat center center/cover;
+      color: white;
+      text-align: center;
+      height: 100vh;
+      overflow-x: hidden;
+    }
+    h1 {
+      margin-top: 20px;
+      font-size: 2.5em;
+      text-shadow: 2px 2px 4px black;
+    }
+    #eren {
+      width: 200px;
+      margin-top: 30px;
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+    #eren:active {
+      transform: scale(0.95);
+    }
+    #titan {
+      width: 250px;
+      display: none;
+      margin: 20px auto;
+    }
+    #mikasa {
+      width: 180px;
+      display: none;
+      margin-top: 20px;
+    }
+    #counter {
+      font-size: 1.5em;
+      margin-top: 20px;
+      text-shadow: 1px 1px 3px black;
+    }
+    #mikasaMsg {
+      display: none;
+      font-size: 1.3em;
+      color: #ffcccc;
+      margin-top: 10px;
+      text-shadow: 1px 1px 3px black;
+    }
+  </style>
+</head>
+<body>
+  <h1>Eren vs Titans</h1>
+  <p>Click Eren to slay Titans!</p>
+  
+  <img id="eren" src="https://i.imgur.com/yCjXW5T.png" alt="Eren">
+  <div>
+    <img id="titan" src="https://i.imgur.com/o3mQhV9.png" alt="Titan">
+  </div>
+  <div id="counter">Titans killed: 0</div>
+  <div>
+    <img id="mikasa" src="https://i.imgur.com/2AqOjwI.png" alt="Mikasa">
+    <p id="mikasaMsg">Mikasa joined you!</p>
+  </div>
+
+  <!-- Sounds -->
+  <audio id="slashSound" src="https://actions.google.com/sounds/v1/impacts/wood_plank_flicks.ogg"></audio>
+  <audio id="mikasaTheme" src="https://files.catbox.moe/9m2u8r.mp3"></audio>
+
+  <script>
+    let count = 0;
+    const eren = document.getElementById("eren");
+    const titan = document.getElementById("titan");
+    const counter = document.getElementById("counter");
+    const mikasa = document.getElementById("mikasa");
+    const mikasaMsg = document.getElementById("mikasaMsg");
+    const slashSound = document.getElementById("slashSound");
+    const mikasaTheme = document.getElementById("mikasaTheme");
+
+    eren.addEventListener("click", () => {
+      count++;
+      counter.textContent = "Titans killed: " + count;
+
+      // Play slash
+      slashSound.currentTime = 0;
+      slashSound.play();
+
+      // Show titan briefly
+      titan.style.display = "block";
+      setTimeout(() => {
+        titan.style.display = "none";
+      }, 400);
+
+      // Show Mikasa at 20 kills
+      if (count === 20) {
+        mikasa.style.display = "block";
+        mikasaMsg.style.display = "block";
+        mikasaTheme.play();
+      }
+    });
+  </script>
+</body>
+</html>
